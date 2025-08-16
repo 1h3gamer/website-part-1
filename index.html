@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <head>My head</head>
+
+    <style>
+        body{
+            margin: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background-color: darkgray;
+        }
+        .topnav{
+            overflow: hidden;
+            background-color: black;
+        }
+        .topnav a{
+            float: left;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+        }
+        .topnav a:hover{
+            background-color: blue;
+            color: white;
+        }
+        .topnav a.active{
+            background-color: darkred;
+            color: white;
+        }
+        .carousel-container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    </style>
+    <body>
+        <div class="topnav">
+            <a class="active" href="#">Home</a>
+            <a href="#">About us</a>
+            <a href="#">Gallery</a>
+            <a href="#">Contact us</a>
+        </div>
+
+        <section>
+            <img class="mySlides" src="lagos 1.jpeg" height="400px" width="400px">
+            <img class="mySlides" src="tokyo 1.jpeg" height="400px" width="400px">
+            <img class="mySlides" src="new york 1.jpeg" height="400px" width="400px">
+        </section>
+        
+        <script>
+            var myIndex=0
+            carousel();
+            
+            function carousel(){
+                var i;
+                var x= document.getElementsByClassName('mySlides');
+                for (i=0; i < x.length; i++){
+                    x[i].style.display="none";
+                }
+                myIndex++;
+                if(myIndex > x.length){myIndex=1}
+                x[myIndex-1].style.display="block"
+                setTimeout(carousel, 3000);
+            }
+        </script>
+    </body>
+</html>
